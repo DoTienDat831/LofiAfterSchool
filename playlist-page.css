@@ -1,0 +1,272 @@
+.playlist-page {
+  position: relative;
+  isolation: isolate;
+  width: min(980px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 58px 0 100px;
+}
+
+.playlist-kicker {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.now-playing-page > h1 {
+  margin: 9px 0 24px;
+  font: 500 34px/1.2 var(--serif);
+}
+
+.current-track-card {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: center;
+  gap: 34px;
+  padding: 25px;
+  background: #eeeee8;
+}
+
+.current-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgb(37 43 39 / 13%);
+}
+
+.current-track-info {
+  min-width: 0;
+}
+
+.track-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.track-status span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.current-track-info h2 {
+  margin: 14px 0 5px;
+  color: var(--ink);
+  font: 500 clamp(25px, 3.5vw, 38px)/1.2 var(--serif);
+}
+
+.current-track-info > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#playlist-waveform {
+  display: block;
+  width: 100%;
+  height: 88px;
+  margin-top: 19px;
+}
+
+.current-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.transport-controls {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.transport-controls button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--green);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.transport-controls button:hover {
+  background: rgb(73 103 79 / 10%);
+}
+
+#toggle-playback {
+  width: 42px;
+  height: 42px;
+  background: var(--green);
+  color: white;
+  font-size: 16px;
+}
+
+#toggle-playback:hover {
+  background: var(--green-dark);
+}
+
+#playlist-audio {
+  display: none;
+}
+
+.track-list-section {
+  margin-top: 56px;
+}
+
+.track-list-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.track-list-heading h2 {
+  margin: 8px 0 0;
+  font: 500 28px/1.2 var(--serif);
+}
+
+.track-count {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.track-list-columns,
+.track-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 14px;
+}
+
+.track-list-columns {
+  padding: 0 13px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .9px;
+}
+
+.track-list-columns span:last-child {
+  text-align: right;
+}
+
+.track-row {
+  width: 100%;
+  padding: 9px 13px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.track-row:hover,
+.track-row.is-current {
+  background: rgb(73 103 79 / 7%);
+}
+
+.track-number {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.track-row.is-current .track-number {
+  color: var(--green);
+}
+
+.track-title-cell {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.track-title-cell img {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  object-fit: cover;
+}
+
+.track-title-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.track-title-text strong {
+  overflow: hidden;
+  font: 500 13px var(--serif);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-title-text small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-duration {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: right;
+}
+
+body.dark .current-track-card {
+  background: #292f29;
+}
+
+@media (max-width: 680px) {
+  .playlist-page {
+    width: calc(100% - 40px);
+    padding-top: 42px;
+  }
+
+  .current-track-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .current-cover {
+    width: min(280px, 100%);
+    margin: 0 auto;
+  }
+
+  .current-track-info h2 {
+    font-size: 28px;
+  }
+
+  .track-list-section {
+    margin-top: 43px;
+  }
+
+  .track-list-columns,
+  .track-row {
+    grid-template-columns: 24px minmax(0, 1fr) 48px;
+    gap: 9px;
+  }
+
+  .track-title-cell {
+    gap: 9px;
+  }
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="After school Show">
+  <title>Lo-fi after school</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-school preview-icon"><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M18 4.933V21"/><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/><path d="M6 4.933V21"/><circle cx="12" cy="9" r="2"/></svg>
+      <span class="brand-name"> Lo-fi after school </span>
+    </a>
+    <button class="menu-toggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a class="nav-link active" href="#home">home</a>
+      <a class="nav-link" href="playlist.html">playlist</a>
+      <a class="nav-link" href="#about">art</a>
+      <a class="nav-link" href="#newsletter">blog</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Chuyển giao diện sáng tối" title="Chuyển giao diện">
+      <span class="theme-icon">☾</span>
+    </button>
+    <button class="rain-toggle" type="button" aria-label="Bật chế độ mưa" aria-pressed="false" title="Rain mode">☔</button>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="clock" aria-label="Giờ và ngày tại Việt Nam">
+          <time id="clock-time">--:--:--</time>
+          <time id="clock-date" style="font-size: 20px;">Đang tải ngày…</time>
+        </div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> The After School Show</span>
+        <h1>Now playing:<br><em id="current-track"></em></h1>
+        <p>After school activities</p>
+        <a class="text-link" href="#stories">Read stories <span>↗</span></a>
+      </div>
+
+
+    <section class="music-player">
+      <img id="song-cover" class="song-cover" alt="Ảnh bìa bài hát đang phát">
+      <canvas id="waveform" aria-label="Sóng âm thanh"></canvas>
+
+      <div class="music-controls">
+        <button id="previous-button" type="button" aria-label="Bài trước" title="Bài trước">⏮</button>
+        <button id="play-button" type="button" aria-label="Phát nhạc">▶</button>
+        <button id="next-button" type="button" aria-label="Bài tiếp theo" title="Bài tiếp theo">⏭</button>
+      </div>
+      <span id="music-time">0:00</span>
+
+      <audio id="audio" preload="metadata" autoplay></audio>
+    </section>
+
+    <script src="playlist-data.js"></script>
+    <script src="music.js"></script>
+    </section>
+
+
+    
+    <section class="stories-section" id="stories">
+
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">STORIES</span>
+            <h2>about</h2>
+          </div>
+        </div>
+
+
+        <div class="post-grid" id="all-posts">
+
+          <article class="post-card" data-category="Du lịch">
+            <a
+              href="articles/surrealism.html"
+              class="post-image image-one"
+              aria-label="Đọc bài: Một cuối tuần không kế hoạch ở Đà Lạt"
+            >
+
+              <span class="post-arrow">↗</span>
+            </a>
+
+            <div class="post-meta">
+            </div>
+
+            <h3>
+              <a href="articles/surrealism.html">Surrealism</a>
+            </h3>
+
+            <p>
+              Chủ nghĩa siêu thực
+            </p>
+
+          </article>
+
+          <article class="post-card" data-category="">
+            <a
+              href="articles/lo-fi-after-school.html"
+              class="post-image image-two"
+              aria-label="Đọc bài: Học cách để một ngày trôi qua thật chậm"
+            >
+              <span class="post-arrow">↗</span>
+            </a>
+
+            <div class="post-meta">
+            </div>
+
+            <h3>
+              <a href="articles/lo-fi-after-school.html">Lo-fi after school</a>
+            </h3>
+
+            <p>
+              Short stories
+            </p>
+
+          </article>
+
+          <article class="post-card" data-category="Đọc & viết">
+            <a
+              href="articles/world-gaze-clips.html"
+              class="post-image image-three"
+              aria-label="Đọc bài: Những cuốn sách đã ở lại cùng mình"
+            >
+
+              <span class="post-arrow">↗</span>
+            </a>
+
+            <div class="post-meta">
+            </div>
+
+            <h3>
+              <a href="articles/world-gaze-clips.html">World gaze clips</a>
+            </h3>
+
+            <p>
+              Teenagers world perspective
+            </p>
+
+          </article>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="about-section wrap" id="about">
+      <div class="quote-heading">
+        <span class="eyebrow">Some panels</span>
+      </div>
+      <div class="panel-viewer" aria-label="Bộ sưu tập tranh">
+        <button class="panel-nav panel-previous" type="button" aria-label="Xem ảnh trước">←</button>
+        <img id="panel-image" class="panel-image" alt="" aria-live="polite" draggable="false">
+        <button class="panel-nav panel-next" type="button" aria-label="Xem ảnh tiếp theo">→</button>
+      </div>
+      <div class="panel-caption"><span id="panel-counter"></span></div>
+    </section>
+
+    <section class="author-section wrap" aria-label="Thông tin tác giả">
+      <div class="author-intro">
+        <span class="eyebrow">ABOUT THE AUTHOR</span>
+        <h2>Igarashi Ran</h2>
+      </div>
+      <nav class="author-socials" aria-label="Mạng xã hội của tác giả">
+        <a href="https://twitter.com/igaran" target="_blank" rel="noopener noreferrer">X <span>↗</span></a>
+        <a href="https://ranigarashi.main.jp/" target="_blank" rel="noopener noreferrer">Website<span>↗</span></a>
+      </nav>
+    </section>
+
+   <section class="newsletter" id="newsletter">
+      <div class="newsletter-inner">
+        <span class="eyebrow">after school blog</span>
+
+        <h2>
+          After school,<br>
+          <em>everyone appears lost.</em>
+        </h2>
+
+        <p>
+        </p>
+
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home">
+
+        <span class="brand-name">
+          Lofi after school
+        </span>
+      </a>
+
+      <span class="copyright">
+        after school activities
+      </span>
+
+      <div class="social-links">
+        <a href="https://instagram.com" aria-label="Instagram">IG</a>
+        <a href="https://pinterest.com" aria-label="Pinterest">PI</a>
+        <a href="mailto:hello@gocnhocuaan.vn" aria-label="Email">@</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="rain.js"></script>
+</body>
+</html>
