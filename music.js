@@ -165,21 +165,3 @@ audio.addEventListener("ended", () => {
   changeTrack(1, true);
 });
 
-async function startMusicOnLoad() {
-  setupAudio();
-
-  try {
-    await audioContext.resume();
-    await audio.play();
-
-    playButton.textContent = "❚❚";
-    playButton.setAttribute("aria-label", "Tạm dừng nhạc");
-    drawWave();
-  } catch (error) {
-    // Trình duyệt chặn tự phát có tiếng.
-    playButton.textContent = "▶";
-    playButton.setAttribute("aria-label", "Phát nhạc");
-  }
-}
-
-window.addEventListener("load", startMusicOnLoad);

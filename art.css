@@ -1,0 +1,80 @@
+.art-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.art-page .about-section {
+  min-height: calc(100vh - 160px);
+}
+
+.art-page .quote-heading h1 {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font: 500 34px/1.25 var(--serif);
+}
+
+.art-page .panel-viewer {
+  height: clamp(320px, 78vh, 760px);
+  box-sizing: border-box;
+}
+
+.art-page .panel-image {
+  max-height: 100%;
+}
+
+.art-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(420px, 100%);
+  margin: 0 auto 32px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.art-player-cover {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+}
+
+.art-player-info {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.art-player-info .eyebrow {
+  font-size: 8px;
+}
+
+.art-player-info strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#art-time {
+  color: #737972;
+  font: 11px sans-serif;
+}
+
+#art-play {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #a5c0a1;
+  color: #202720;
+  cursor: pointer;
+}
+
+#art-audio {
+  display: none;
+}

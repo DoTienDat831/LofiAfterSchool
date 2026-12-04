@@ -212,7 +212,6 @@ audio.addEventListener('loadedmetadata', () => {
   if (playlist[currentTrackIndex].src === savedPlayback?.src && Number.isFinite(savedPlayback?.time)) {
     audio.currentTime = savedPlayback.time;
   }
-  playAudio().catch(setPlayButton);
 }, { once: true });
 
 audio.addEventListener('timeupdate', () => {

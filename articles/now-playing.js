@@ -49,16 +49,10 @@ function saveArticlePlayback() {
   }));
 }
 
-articleAudio.addEventListener('loadedmetadata', async () => {
+articleAudio.addEventListener('loadedmetadata', () => {
   const track = articlePlaylist[currentTrack];
   if (savedPlayback?.src === track.homeSrc && Number.isFinite(savedPlayback.time)) {
     articleAudio.currentTime = savedPlayback.time;
-  }
-
-  try {
-    await articleAudio.play();
-  } catch {
-    updatePlayButton();
   }
 }, { once: true });
 
